@@ -43,6 +43,8 @@ events:
       klaroGeoGeoSource: "string - 'server' | 'debug' (server mode); 'geoip-ajax' | 'timezone' | 'fallback' (client mode)"
       klaroGeoGeoLatencyMs: "integer|null - null in server mode"
       klaroGeoEnableConsentLogging: "boolean - whether receipts are recorded on this page: the global consent receipts setting AND the template's setting (equals klaroConsentData.enableConsentLogging)"
+      klaroGeoPluginVersion: "string - plugin version (KLARO_GEO_VERSION)"
+      klaroGeoVersionHash: "string - 64 hex characters. Changes when the plugin version or the configuration in force for the template in use changes (klaro_geo_version_hash(): template key, Klaro config including services and translations, consent defaults, gtag settings, GPC, receipt logging, consent mode type). Equals klaroConsentData.versionHash. Different templates give different hashes"
       klaroGeoGPCDetected: "boolean - navigator.globalPrivacyControl was true and GPC is enabled"
       klaroGeoGPCEnabled: "boolean - GPC handling enabled for this template"
       klaroGeoGPCAffectedServices: "array - services whose default was set to false by GPC"

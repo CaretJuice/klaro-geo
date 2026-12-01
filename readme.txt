@@ -135,6 +135,7 @@ Things to check after updating
 * Removed: the `Klaro Geo Consent Receipt` dataLayer event. Use `Klaro Event` with `klaroEventName` `generateConsentReceipt`
 * Changed: `generateConsentReceipt` also fires for a Global Privacy Control opt-out made without touching the banner, with the new `klaroGeoConsentReceiptType` (`choice` or `gpc`). A tag that must fire only for saved choices adds the condition `klaroGeoConsentReceiptType` equals `choice`
 * Changed: `klaroGeoEnableConsentLogging` in `klaroConfigLoaded` is false whenever consent receipts are disabled globally (it reported the template's own setting)
+* Added: `klaroConfigLoaded` carries `klaroGeoPluginVersion` and `klaroGeoVersionHash`. The hash changes whenever the plugin version or the configuration in force for the template changes, for external tools that need to know which version produced an event
 * Changed: `lastUpdate` in `/.well-known/gpc.json` is the date the setting was last switched, not today's date
 
 Consent receipts

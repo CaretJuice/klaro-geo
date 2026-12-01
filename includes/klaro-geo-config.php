@@ -524,6 +524,9 @@ function klaro_geo_build_consent_data( array $payload, array $services, array $r
 		// Names the Klaro config this page carries; a receipt sends it back
 		// (klaro_geo_consent_config_version()).
 		'configHash'             => klaro_geo_consent_config_version( $payload )['hash'],
+		// Pushed in klaroConfigLoaded (klaro_geo_version_hash()).
+		'pluginVersion'          => KLARO_GEO_VERSION,
+		'versionHash'            => klaro_geo_version_hash( $payload ),
 		'consentMode'            => 'v2',
 		'suppressConsentsEvents' => (bool) get_option( 'klaro_geo_suppress_consents_events', true ),
 		'consentModeServices'    => (object) $service_maps['consent_mode_services'],
@@ -576,6 +579,40 @@ function klaro_geo_is_client_geo_active( $is_admin_override = false ) {
 }
 
 /**
+ * A hash that changes whenever the plugin version or anything that shapes the
+ * consent experience changes, for external tools that need to know which
+ * version of Klaro Geo and its configuration produced an event.
+ *
+ * It covers the plugin version, the template key, the Klaro config (services
+ * and translations included), the consent mode defaults, the gtag settings,
+ * GPC handling, the receipt logging flag and the global consent mode type. It
+ * is not configHash: that one names only the Klaro config and is what a
+ * consent receipt is tied to, so it must not change with the plugin version.
+ *
+ * @param array $payload A payload from klaro_geo_build_template_payload().
+ * @return string 64 hex characters.
+ */
+function klaro_geo_version_hash( array $payload ) {
+	return hash(
+		'sha256',
+		wp_json_encode(
+			array(
+				'plugin_version'         => KLARO_GEO_VERSION,
+				'template_key'           => $payload['template_key'],
+				'config'                 => $payload['config'],
+				'consent_defaults'       => $payload['consent_defaults'],
+				'gtag_settings'          => $payload['gtag_settings'],
+				'enable_consent_logging' => $payload['enable_consent_logging'],
+				'gpc_enabled'            => $payload['gpc_enabled'],
+				'gpc_purposes'           => $payload['gpc_purposes'],
+				'consent_mode_type'      => get_option( 'klaro_geo_consent_mode_type', 'basic' ),
+				'consent_receipts'       => (bool) get_option( 'klaro_geo_enable_consent_receipts', false ),
+			)
+		)
+	);
+}
+
+/**
  * One template as the frontend receives it: an entry of the payload's
  * 'templates' map.
  *
@@ -591,6 +628,7 @@ function klaro_geo_frontend_template_entry( array $payload ) {
 		'gpcEnabled'           => $payload['gpc_enabled'],
 		'templateSettings'     => $payload['template_settings_block'],
 		'configHash'           => klaro_geo_consent_config_version( $payload )['hash'],
+		'versionHash'          => klaro_geo_version_hash( $payload ),
 	);
 }
 

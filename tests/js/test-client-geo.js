@@ -60,6 +60,7 @@ function makePayload(overrides) {
                 enableConsentLogging: true,
                 gpcEnabled: true,
                 configHash: 'dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd',
+                versionHash: 'vddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd',
                 templateSettings: { consentModalTitle: 'Privacy', consentModalDescription: '', acceptAllText: 'Accept', declineAllText: 'Decline', defaultConsent: false, requiredConsent: false }
             },
             'relaxed': {
@@ -69,6 +70,7 @@ function makePayload(overrides) {
                 enableConsentLogging: true,
                 gpcEnabled: true,
                 configHash: 'rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr',
+                versionHash: 'vrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr',
                 templateSettings: { consentModalTitle: 'Privacy', consentModalDescription: '', acceptAllText: 'Accept', declineAllText: 'Decline', defaultConsent: true, requiredConsent: false }
             },
             'strict': {
@@ -78,6 +80,7 @@ function makePayload(overrides) {
                 enableConsentLogging: true,
                 gpcEnabled: false,
                 configHash: '5555555555555555555555555555555555555555555555555555555555555555',
+                versionHash: 'v555555555555555555555555555555555555555555555555555555555555555',
                 templateSettings: { consentModalTitle: 'Privacy', consentModalDescription: '', acceptAllText: 'Accept', declineAllText: 'Decline', defaultConsent: false, requiredConsent: false }
             }
         }
@@ -248,6 +251,8 @@ describe('Resolution fallback chain', function() {
         expect(window.klaroConsentData.templateSource).toBe('country');
         // The selected template's config version, for the consent receipt.
         expect(window.klaroConsentData.configHash).toBe(payload.templates.strict.configHash);
+        expect(window.klaroConsentData.versionHash).toBe(payload.templates.strict.versionHash);
+        expect(evt.klaroGeoVersionHash).toBe(payload.templates.strict.versionHash);
     });
 
     test('enableConsentLogging is the effective value: global receipts setting AND template setting', async function() {
@@ -490,6 +495,16 @@ describe('Server mode (template resolved by PHP)', function() {
             klaroGeoGeoLatencyMs: null,
             klaroGeoEnableConsentLogging: true
         }));
+    });
+
+    test('klaroConfigLoaded reports the plugin version and the version hash the page carries', function() {
+        const payload = serverPayload();
+        window.klaroConsentData = { pluginVersion: '9.9.9', versionHash: 'a'.repeat(64) };
+
+        applyServer(payload);
+
+        expect(configLoaded()[0].klaroGeoPluginVersion).toBe('9.9.9');
+        expect(configLoaded()[0].klaroGeoVersionHash).toBe('a'.repeat(64));
     });
 
     test('klaroGeoEnableConsentLogging is false when receipts are disabled globally, whatever the template says', function() {

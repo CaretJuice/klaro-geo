@@ -412,6 +412,7 @@
             window.klaroConsentData.adminOverride = false;
             window.klaroConsentData.enableConsentLogging = consentLoggingEnabled;
             window.klaroConsentData.configHash = template.configHash;
+            window.klaroConsentData.versionHash = template.versionHash;
             window.klaroConsentData.templateSettings = {
                 consentModalTitle: template.templateSettings.consentModalTitle,
                 consentModalDescription: template.templateSettings.consentModalDescription,
@@ -455,6 +456,8 @@
             'klaroGeoGeoSource': geo.source,
             'klaroGeoGeoLatencyMs': (typeof geo.latencyMs === 'number') ? geo.latencyMs : null,
             'klaroGeoEnableConsentLogging': consentLoggingEnabled,
+            'klaroGeoPluginVersion': window.klaroConsentData.pluginVersion,
+            'klaroGeoVersionHash': window.klaroConsentData.versionHash,
             'klaroGeoGPCDetected': gpc.detected,
             'klaroGeoGPCEnabled': gpc.enabled,
             'klaroGeoGPCAffectedServices': gpc.affectedServices

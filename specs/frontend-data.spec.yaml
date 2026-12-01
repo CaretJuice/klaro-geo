@@ -35,6 +35,8 @@ klaro_consent_data:
     consentReceipts: "bool - global consent receipts setting"
     enableConsentLogging: "bool - effective value, see rules"
     configHash: "string - 64 hex characters, see rules"
+    pluginVersion: "string - KLARO_GEO_VERSION"
+    versionHash: "string - 64 hex characters, klaro_geo_version_hash(): changes with the plugin version or any setting that shapes the consent experience for the template. Unlike configHash it is not stored and no receipt depends on it. In client geo mode the resolver replaces it with the selected template entry's versionHash"
     consentMode: "string - always 'v2'"
     suppressConsentsEvents: "bool"
     consentModeServices: "object - consent_mode_key => service name"
